@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Machine-readable install manifests for coding agents
+# llms.txt: /llms.txt
+# JSON manifest: /install.json
+
+Sitemap: https://sebmendo1.github.io/seb-sans/sitemap.xml
