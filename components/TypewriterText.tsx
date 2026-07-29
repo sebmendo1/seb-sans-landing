@@ -60,12 +60,17 @@ export function TypewriterText({
 
   return (
     <Tag className={`typewriter${className ? ` ${className}` : ""}`} {...rest}>
-      <span aria-hidden="true">{display}</span>
-      {showCursor && !done ? (
-        <span className="typewriter-cursor" aria-hidden="true">
-          |
-        </span>
-      ) : null}
+      {/* Invisible full-text layer reserves final size so typing never shifts layout */}
+      <span className="typewriter-size" aria-hidden="true">
+        {text}
+      </span>
+      <span className="typewriter-live" aria-hidden="true">
+        {display}
+        {showCursor && !done ? (
+          <span className="typewriter-cursor">|</span>
+        ) : null}
+      </span>
+      <span className="sr-only">{text}</span>
     </Tag>
   );
 }

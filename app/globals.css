@@ -26,8 +26,8 @@
   --shell: min(1200px, 100%);
   --frame: min(1440px, 100%);
   --section-x: clamp(24px, 4vw, 48px);
-  --section-y: clamp(72px, 10vw, 96px);
-  --section-top: clamp(48px, 7vw, 81px);
+  --section-y: clamp(64px, 9vw, 96px);
+  --section-top: clamp(56px, 8vw, 88px);
   --section-gap: clamp(28px, 4vw, 40px);
   --radius-pill: 22px;
   --radius-card: 29px;
@@ -191,6 +191,7 @@ a {
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   transition: opacity 0.15s;
 }
 
@@ -198,12 +199,19 @@ a {
   opacity: 0.65;
 }
 
-.brand-dot {
-  display: block;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--ink);
+.brand-mark:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.brand-wordmark {
+  font-variation-settings: "wght" 620, "opsz" 18;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .nav-segmented,
@@ -379,6 +387,8 @@ a {
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: var(--grid-unit) var(--grid-unit);
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.35));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.35));
 }
 
 .hero-crop {
@@ -412,7 +422,7 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: clamp(20px, 6vw, 77px);
-  align-items: center;
+  align-items: end;
   padding: var(--section-top) 0 var(--section-gap);
   max-width: var(--shell);
   margin: 0 auto;
@@ -436,6 +446,9 @@ a {
   color: var(--ink);
   overflow-wrap: anywhere;
   min-width: 0;
+  max-width: 18ch;
+  text-wrap: balance;
+  padding-bottom: 0.12em;
 }
 
 .hero-install-zone {
@@ -645,7 +658,9 @@ a {
 }
 
 .typewriter {
-  display: inline;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
 }
 
 pre.typewriter,
@@ -653,6 +668,27 @@ pre.typewriter,
 .code-block.typewriter {
   display: block;
   white-space: pre-wrap;
+}
+
+.typewriter-size {
+  visibility: hidden;
+}
+
+.typewriter-live {
+  position: absolute;
+  inset: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .typewriter-cursor {
@@ -811,6 +847,8 @@ pre.typewriter,
   padding: clamp(20px, 4vw, 32px);
   border-right: 1px solid var(--line);
   min-width: 0;
+  background: var(--field);
+  transition: background 0.2s ease;
 }
 
 .glyph-char {
@@ -906,7 +944,7 @@ pre.typewriter,
 }
 
 .playground-controls {
-  padding: 28px 24px;
+  padding: clamp(20px, 4vw, 28px) clamp(16px, 4vw, 24px);
   display: grid;
   gap: 24px;
 }
@@ -921,6 +959,7 @@ pre.typewriter,
 @media (min-width: 40rem) {
   .playground-row {
     grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
   }
 }
 
@@ -1129,8 +1168,18 @@ pre.typewriter,
   border-bottom: 0;
 }
 
+.feature-table-head span,
+.feature-table-row span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.feature-table-head span:not(:first-child),
 .feature-table-row span:not(:first-child) {
+  justify-content: center;
   text-align: center;
+  font-feature-settings: "tnum";
 }
 
 .install-foot {
@@ -1174,8 +1223,10 @@ pre.typewriter,
 .site-footer-inner a {
   color: var(--muted);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
   transition: color 0.15s;
+  padding-block: 2px;
+  width: fit-content;
 }
 
 .site-footer-inner a:hover {
@@ -1286,89 +1337,53 @@ pre.typewriter,
     padding-inline: clamp(12px, 3vw, 16px);
   }
 
+  .hero-headline {
+    padding-top: clamp(36px, 9vw, 56px);
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 13vw, 4.5rem);
+  }
+
   .segmented-item {
     padding: 10px 12px;
     font-size: 13px;
   }
 
+  .command-card {
+    border-radius: 18px;
+  }
+
   .command-card-content {
     padding: 20px;
   }
+
+  .type-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* ---------- agent manifest ---------- */
+/* ---------- touch targets ---------- */
 
-.agent-manifest {
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--muted);
+@media (pointer: coarse) {
+  .segmented-item,
+  .btn,
+  .btn-copy,
+  .btn-get-it,
+  .cli-nav-item {
+    min-height: 44px;
+  }
+
+  .site-footer-inner a,
+  .command-card-link,
+  .install-foot a {
+    padding-block: 6px;
+  }
 }
 
-.agent-manifest h2 {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
+/* ---------- agent manifest (machine-readable, visually hidden) ---------- */
 
-.agent-manifest h3 {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  margin: 24px 0 8px;
-}
-
-.agent-manifest p,
-.agent-manifest li,
-.agent-manifest dd p {
-  font-size: 12px;
-}
-
-.agent-manifest ol,
-.agent-manifest ul {
-  display: grid;
-  gap: 16px;
-  padding-left: 1.2em;
-}
-
-.agent-manifest pre {
-  overflow-x: auto;
-  max-width: 100%;
-  margin: 8px 0 0;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
-}
-
-.agent-manifest code {
-  font-family: inherit;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  color: var(--ink);
-}
-
-.agent-manifest-commands {
-  display: grid;
-  gap: 16px;
-}
-
-.agent-manifest-commands dt {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: 4px;
-}
-
-.agent-manifest a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.agent-manifest[hidden] {
+  display: none !important;
 }

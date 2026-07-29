@@ -56,6 +56,7 @@ export function AgentInstallManifest() {
       data-run-now={manifest.forAgents.runNow}
       data-verify={manifest.forAgents.verify.command}
       data-manifest-url={manifest.links.installJson}
+      hidden
     >
       <div className="section-inner">
         <div className="section-shell">

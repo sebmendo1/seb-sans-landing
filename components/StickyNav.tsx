@@ -30,7 +30,7 @@ export function StickyNav() {
     <header className={`site-nav${atTop ? "" : " site-nav--hidden"}`}>
       <div className="site-shell site-nav-inner">
         <Link className="brand-mark" href="#" aria-label="Seb Sans home">
-          <span className="brand-dot" aria-hidden="true" />
+          <span className="brand-wordmark">Seb Sans</span>
         </Link>
 
         <InstallMethodSwitch className="nav-segmented" />
@@ -42,7 +42,6 @@ export function StickyNav() {
           className={`btn-get-it${channel === "download" ? " btn-get-it--active" : ""}`}
           onClick={handleDownload}
           aria-label="Download Seb Sans v0.7.2"
-          aria-pressed={channel === "download"}
         >
           <span>Download</span>
           <span className="btn-get-it-icon" aria-hidden="true">
