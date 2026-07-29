@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AgentManifestHead } from "@/components/AgentManifest";
 import { getAgentInstallManifest } from "@/lib/agent-manifest";
 import "./globals.css";
 
 const manifest = getAgentInstallManifest();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "Seb Sans — readable type for AI-native products",
